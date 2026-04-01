@@ -1,9 +1,10 @@
-let url = "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=IBM&apikey=NI0APLHFOBEE07KV."
 // NI0APLHFOBEE07KV.
-async function getData() {
+// GUQMKDHZ7Q3AG32F.
+async function getData(comp) {
+    let url = `https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=${comp}&apikey=GUQMKDHZ7Q3AG32F`
     let response = await fetch(url);
     let data = await response.json();
-    
+
     let timeSeries = data["Time Series (Daily)"];
     const dates = Object.keys(timeSeries);
     
@@ -15,16 +16,23 @@ async function getData() {
   
     let card = document.createElement("div");
     card.className = "card";
-    card.innerHTML = "<h2>IBM Stock Price</h2>"
-    // card.innerHTML = `
-    //     <h2>IBM Stock Price</h2>
-    //     <p>Last Day: $${ld}</p>
-    //     <p>1 Month Ago: $${onem}</p>
-    //     <p>2 Months Ago: $${twom}</p>
-    //     <p>3 Months Ago: $${threem}</p>
-    // `;
+    card.innerHTML += `
+        <h2>${comp} Stock Price</h2>
+        <p>Last Day: $${ld}</p>
+        <p>1 Month Ago: $${onem}</p>
+        <p>2 Months Ago: $${twom}</p>
+        <p>3 Months Ago: $${threem}</p>
+    `;
     document.querySelector(".container").appendChild(card);
-  
+    
 }
 
-getData();
+const stocks = [
+  "IBM","AAPL", "MSFT", "GOOGL", "AMZN", "TSLA",
+  "JPM", "GS", "NVDA",
+  "RELIANCE.NS", "TCS.NS", "INFY.NS"
+];
+
+stocks.forEach(element => {
+    getData(element)
+});
