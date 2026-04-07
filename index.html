@@ -1,26 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-   <link rel="stylesheet" href="index.css">
+    <title>Quant Dashboard</title>
+    <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    
-    <div class="container"></div>
+    <header class="topbar">
+        <div class="topbar-left">
+            <span class="logo">▣ QUANT</span>
+            <span class="tagline">MARKET TERMINAL</span>
+        </div>
+        <div class="topbar-center">
+            <input type="text" id="searchInput" class="search-input" placeholder="SEARCH SYMBOL OR NAME..." />
+        </div>
+        <div class="topbar-right">
+            <button class="theme-toggle" id="themeToggle">◑ DARK</button>
+            <span class="live-time" id="liveClock"></span>
+        </div>
+    </header>
 
+    <div class="controls-bar">
+        <div class="filter-group">
+            <span class="filter-label">TYPE:</span>
+            <button class="filter-btn active" data-filter="all">ALL</button>
+            <button class="filter-btn" data-filter="stock">STOCKS</button>
+            <button class="filter-btn" data-filter="crypto">CRYPTO</button>
+        </div>
+        <div class="filter-group">
+            <span class="filter-label">SORT:</span>
+            <button class="sort-btn active" data-sort="default">DEFAULT</button>
+            <button class="sort-btn" data-sort="price-asc">PRICE ↑</button>
+            <button class="sort-btn" data-sort="price-desc">PRICE ↓</button>
+            <button class="sort-btn" data-sort="change-asc">CHANGE ↑</button>
+            <button class="sort-btn" data-sort="change-desc">CHANGE ↓</button>
+        </div>
+        <div class="filter-group">
+            <span class="filter-label">WATCHLIST:</span>
+            <button class="filter-btn" id="watchlistToggle" data-filter="watchlist">★ ONLY</button>
+        </div>
+        <div class="stats-bar">
+            <span id="totalAssets">ASSETS: --</span>
+            <span id="loadedCount">LOADED: 0</span>
+        </div>
+    </div>
 
+    <div class="container" id="mainContainer"></div>
 
-
-
-
-
-
-
-
-
-
+    <div class="toast" id="toast"></div>
 
     <script src="main.js"></script>
 </body>
