@@ -7,15 +7,24 @@
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
+
     <header class="topbar">
         <div class="topbar-left">
             <span class="logo">▣ QUANT</span>
             <span class="tagline">MARKET TERMINAL</span>
         </div>
         <div class="topbar-center">
-            <input type="text" id="searchInput" class="search-input" placeholder="SEARCH SYMBOL OR NAME..." />
+            <div class="search-wrapper">
+                <span class="search-icon">⌕</span>
+                <input type="text" id="searchInput" class="search-input" placeholder="SEARCH SYMBOL OR NAME..." autocomplete="off" />
+                <span class="search-clear" id="searchClear" title="Clear">✕</span>
+            </div>
         </div>
         <div class="topbar-right">
+            <div class="market-status" id="marketStatus">
+                <span class="status-dot"></span>
+                <span class="status-text">LIVE</span>
+            </div>
             <button class="theme-toggle" id="themeToggle">◑ DARK</button>
             <span class="live-time" id="liveClock"></span>
         </div>
@@ -35,6 +44,16 @@
             <button class="sort-btn" data-sort="price-desc">PRICE ↓</button>
             <button class="sort-btn" data-sort="change-asc">CHANGE ↑</button>
             <button class="sort-btn" data-sort="change-desc">CHANGE ↓</button>
+            <button class="sort-btn" data-sort="volume-desc">VOLUME ↓</button>
+        </div>
+        <div class="filter-group">
+            <span class="filter-label">PRICE:</span>
+            <select class="filter-select" id="priceRangeFilter">
+                <option value="all">ALL</option>
+                <option value="under100">UNDER $100</option>
+                <option value="100to1000">$100–$1000</option>
+                <option value="over1000">OVER $1000</option>
+            </select>
         </div>
         <div class="filter-group">
             <span class="filter-label">WATCHLIST:</span>
@@ -43,10 +62,19 @@
         <div class="stats-bar">
             <span id="totalAssets">ASSETS: --</span>
             <span id="loadedCount">LOADED: 0</span>
+            <span id="visibleCount">SHOWING: 0</span>
         </div>
     </div>
 
+    <!-- loading progress bar -->
+    <div class="progress-bar-wrap" id="progressWrap">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
     <div class="container" id="mainContainer"></div>
+
+    <!-- pagination -->
+    <div class="pagination" id="pagination"></div>
 
     <div class="toast" id="toast"></div>
 

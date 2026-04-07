@@ -104,6 +104,21 @@ body {
     max-width: 480px;
 }
 
+.search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 10px;
+    color: var(--text-dim);
+    font-size: 16px;
+    pointer-events: none;
+    line-height: 1;
+}
+
 .search-input {
     width: 100%;
     background: var(--bg3);
@@ -111,7 +126,7 @@ body {
     color: var(--text);
     font-family: var(--font-mono);
     font-size: 12px;
-    padding: 8px 14px;
+    padding: 8px 32px 8px 32px;
     border-radius: var(--radius);
     outline: none;
     letter-spacing: 1px;
@@ -127,11 +142,48 @@ body {
     color: var(--text-dim);
 }
 
+.search-clear {
+    position: absolute;
+    right: 10px;
+    color: var(--text-dim);
+    font-size: 11px;
+    cursor: pointer;
+    display: none;
+    transition: color 0.2s;
+}
+
+.search-clear:hover { color: var(--accent); }
+.search-clear.visible { display: block; }
+
 .topbar-right {
     display: flex;
     align-items: center;
     gap: 16px;
     flex-shrink: 0;
+}
+
+/* market status dot */
+.market-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
 }
 
 .theme-toggle {
@@ -158,6 +210,25 @@ body {
     letter-spacing: 2px;
     min-width: 80px;
     text-align: right;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar-wrap {
+    height: 2px;
+    background: var(--border);
+    width: 100%;
+    overflow: hidden;
+    display: none;
+}
+
+.progress-bar-wrap.active { display: block; }
+
+.progress-bar {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 8px var(--accent);
 }
 
 /* ===== CONTROLS BAR ===== */
@@ -209,6 +280,26 @@ body {
     font-weight: bold;
 }
 
+/* price range select */
+.filter-select {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    letter-spacing: 1px;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.filter-select:hover, .filter-select:focus {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
 .stats-bar {
     margin-left: auto;
     display: flex;
@@ -216,10 +307,6 @@ body {
     font-size: 11px;
     color: var(--text-dim);
     letter-spacing: 1px;
-}
-
-.stats-bar span {
-    color: var(--text-dim);
 }
 
 /* ===== MAIN CONTAINER ===== */
@@ -256,13 +343,8 @@ body {
     box-shadow: 0 0 0 1px rgba(255,215,0,0.2);
 }
 
-.card.crypto-card {
-    border-left: 2px solid var(--blue);
-}
-
-.card.stock-card {
-    border-left: 2px solid var(--accent);
-}
+.card.crypto-card { border-left: 2px solid var(--blue); }
+.card.stock-card  { border-left: 2px solid var(--accent); }
 
 /* card header */
 .card-header {
@@ -290,17 +372,8 @@ body {
     font-weight: bold;
 }
 
-.badge-stock {
-    background: rgba(0,255,136,0.1);
-    color: var(--accent);
-    border: 1px solid var(--accent-dim);
-}
-
-.badge-crypto {
-    background: rgba(77,158,255,0.1);
-    color: var(--blue);
-    border: 1px solid var(--blue);
-}
+.badge-stock  { background: rgba(0,255,136,0.1); color: var(--accent); border: 1px solid var(--accent-dim); }
+.badge-crypto { background: rgba(77,158,255,0.1); color: var(--blue);   border: 1px solid var(--blue); }
 
 .watchlist-btn {
     background: transparent;
@@ -313,13 +386,8 @@ body {
     line-height: 1;
 }
 
-.watchlist-btn:hover {
-    transform: scale(1.2);
-}
-
-.watchlist-btn.active {
-    color: var(--yellow);
-}
+.watchlist-btn:hover  { transform: scale(1.2); }
+.watchlist-btn.active { color: var(--yellow); }
 
 /* card price */
 .card-price-row {
@@ -345,15 +413,8 @@ body {
     border-radius: 2px;
 }
 
-.change-up {
-    color: var(--accent);
-    background: rgba(0,255,136,0.08);
-}
-
-.change-down {
-    color: var(--red);
-    background: rgba(255,59,59,0.08);
-}
+.change-up   { color: var(--accent); background: rgba(0,255,136,0.08); }
+.change-down { color: var(--red);    background: rgba(255,59,59,0.08); }
 
 /* card body rows */
 .card-body {
@@ -372,22 +433,12 @@ body {
     font-size: 12px;
 }
 
-.card-row:last-child {
-    border-bottom: none;
-}
+.card-row:last-child { border-bottom: none; }
 
-.row-label {
-    color: var(--text-dim);
-    letter-spacing: 1px;
-    font-size: 10px;
-}
+.row-label { color: var(--text-dim); letter-spacing: 1px; font-size: 10px; }
+.row-value { color: var(--text); font-family: var(--font-mono); }
 
-.row-value {
-    color: var(--text);
-    font-family: var(--font-mono);
-}
-
-/* sparkline mini chart */
+/* sparkline */
 .sparkline-wrap {
     padding: 4px 14px 10px;
 }
@@ -429,7 +480,7 @@ body {
     text-align: center;
 }
 
-/* ===== CRYPTO CARD specific ===== */
+/* crypto name */
 .card-name {
     font-size: 10px;
     color: var(--text-dim);
@@ -481,6 +532,55 @@ body {
     display: block;
 }
 
+/* ===== PAGINATION ===== */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 24px 32px;
+    flex-wrap: wrap;
+}
+
+.page-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.15s;
+    min-width: 36px;
+    text-align: center;
+}
+
+.page-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.page-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+    font-weight: bold;
+}
+
+.page-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.page-info {
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    padding: 0 8px;
+}
+
 /* ===== ANIMATIONS ===== */
 @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(16px); }
@@ -497,8 +597,11 @@ body {
 @media (max-width: 768px) {
     .topbar { flex-wrap: wrap; padding: 10px 14px; }
     .topbar-center { order: 3; width: 100%; max-width: 100%; }
+    .topbar-right { gap: 10px; }
+    .market-status .status-text { display: none; }
     .controls-bar { padding: 10px 14px; gap: 8px 16px; }
     .container { padding: 14px; gap: 12px; }
     :root { --card-w: calc(100vw - 28px); }
     .stats-bar { display: none; }
+    .pagination { padding: 12px 14px 24px; gap: 6px; }
 }
